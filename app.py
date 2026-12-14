@@ -22,8 +22,8 @@ def dang_ky(ma_lop, ma_sv):
         return False
     if len(target["ds_sv"]) >= target["si_so"]:
         return False
+    target["ds_sv"].append(ma_sv)
     return True
-
 
 def xem_lop():
     pass
