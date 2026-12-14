@@ -16,7 +16,19 @@ def xem_lop():
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    src = _tim_lop(lop_cu)
+    dst = _tim_lop(lop_moi)
+
+    if src is None or dst is None:
+        return False
+    if ma_sv not in src["ds_sv"]:
+        return False
+    if ma_sv in dst["ds_sv"]:
+        return False
+    if len(dst["ds_sv"]) >= dst["si_so"]:
+        return False
+
+    return True
 
 
 if __name__ == "__main__":
