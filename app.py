@@ -7,12 +7,34 @@ lop = [
 ]
 
 
+def _tim_lop(ma_lop):
+    for item in lop:
+        if item["ma"] == ma_lop:
+            return item
+    return None
+
+
 def dang_ky(ma_lop, ma_sv):
-    pass
+    target = _tim_lop(ma_lop)
+    if target is None:
+        return False
+    if ma_sv in target["ds_sv"]:
+        return False
+    if len(target["ds_sv"]) >= target["si_so"]:
+        return False
+    target["ds_sv"].append(ma_sv)
+    return True
 
 
 def xem_lop():
-    pass
+    tong_sv = 0
+    for item in lop:
+        da_dang_ky = len(item["ds_sv"])
+        tong_sv += da_dang_ky
+        print(
+            f"{item['ma']} - {item['ten']}: {da_dang_ky}/{item['si_so']} sinh viên"
+        )
+    return tong_sv * HOC_PHI
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
@@ -28,6 +50,9 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
     if len(dst["ds_sv"]) >= dst["si_so"]:
         return False
 
+    if lop_cu != lop_moi:
+        src["ds_sv"].remove(ma_sv)
+        dst["ds_sv"].append(ma_sv)
     return True
 
 
